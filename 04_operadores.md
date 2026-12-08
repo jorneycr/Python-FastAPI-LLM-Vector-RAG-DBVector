@@ -60,6 +60,30 @@ esta_activo = True
 puede_entrar = esta_activo and (es_admin or edad >= 18)
 ```
 
+## Cortocircuito de `and` y `or`
+
+Python evalúa `and` y `or` de izquierda a derecha y puede dejar de evaluar tan pronto como conoce el resultado. Esto se llama cortocircuito. Puede evitar errores si el orden es correcto:
+
+```python
+texto = ""
+if texto and texto[0].isalpha():
+    print("Empieza con una letra")
+else:
+    print("Está vacío o no empieza con una letra")
+```
+
+Como `texto` está vacío, la segunda parte del `and` no se evalúa, así que no se intenta acceder a `texto[0]`.
+
+`and` y `or` devuelven uno de sus operandos, no necesariamente un `bool`:
+
+```python
+nombre = ""
+mostrado = nombre or "Anónimo"
+print(mostrado)  # Anónimo
+```
+
+Este patrón usa truthiness; no reemplaza una validación que distinga explícitamente entre `None`, cadena vacía y otros valores.
+
 ## Asignación combinada
 
 ```python
@@ -90,9 +114,15 @@ print(valor is None)      # Forma idiomática para comprobar None
 3. **Olvidar el orden de evaluación.** Añade paréntesis si una condición compuesta puede leerse de varias maneras.
 4. **Comparar números escritos como texto.** Por ejemplo, `"10" < "2"` compara caracteres, no valores numéricos.
 5. **Dividir entre cero.** `/`, `//` y `%` con divisor cero producen `ZeroDivisionError`.
+6. **Suponer que `and` y `or` siempre devuelven booleanos.** Pueden devolver uno de los valores operandos.
+7. **Ignorar el cortocircuito.** Usa el orden de condiciones para no acceder a índices o atributos que podrían no existir.
+8. **Usar `== True` en una condición normal.** Es más claro escribir `if esta_activo:` salvo que necesites comparar el booleano con precisión.
 
 ## Ejercicios
 
 1. Pide un entero y determina si es par.
 2. Pide dos números e imprime el mayor, o indica que son iguales.
 3. Calcula cuántas horas y minutos hay en una cantidad de minutos.
+4. Predice el resultado de `"" or "sin nombre"`, `"Ana" and 5` y `0 or 10`; después ejecútalos.
+5. Escribe una condición que compruebe que una lista no está vacía antes de leer su primer elemento.
+6. Comprueba si un año es bisiesto usando operadores de comparación y lógicos: divisible por 4, excepto siglos no divisibles por 400.

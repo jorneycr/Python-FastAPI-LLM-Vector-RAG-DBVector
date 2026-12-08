@@ -49,6 +49,25 @@ else:
     print("No escribiste un nombre.")
 ```
 
+## Condiciones por etapas y precedencia
+
+Cuando hay reglas con prioridad, coloca primero los casos más específicos y termina con el caso general. En este ejemplo, el orden evita clasificar como aprobado un valor fuera del rango permitido:
+
+```python
+nota = 105
+
+if not 0 <= nota <= 100:
+    resultado = "nota inválida"
+elif nota >= 60:
+    resultado = "aprobado"
+else:
+    resultado = "no aprobado"
+
+print(resultado)
+```
+
+Las condiciones de un `if` se evalúan secuencialmente; al encontrar una verdadera, las ramas siguientes se omiten. En expresiones compuestas, usa paréntesis para comunicar las reglas claramente.
+
 ## Condición en una expresión
 
 Para una elección sencilla se puede usar una expresión condicional:
@@ -86,9 +105,16 @@ Para una condición basada en rangos, `if` suele ser más apropiado.
 3. **Escribir `=` en lugar de `==` en una comparación.** La asignación no es una condición de igualdad.
 4. **Ordenar mal las condiciones.** Una condición amplia al principio puede impedir llegar a una más específica.
 5. **Escribir `if valor is True` sin necesidad.** Normalmente basta `if valor:`; para falsedad, `if not valor:`.
+6. **Comprobar solo un rango y olvidar valores inválidos.** En notas, edades y cantidades, valida el rango antes de clasificar.
+7. **Anidar demasiados `if`.** Usa retornos tempranos en funciones o combina condiciones simples cuando mejora la claridad.
+8. **Usar `and` cuando bastaba una de varias opciones.** Lee la regla en lenguaje natural y traduce “ambas” a `and`, “alguna” a `or`.
+9. **Usar un valor como condición sin saber su truthiness.** Cadenas vacías y colecciones vacías son falsas; cadenas con espacios son verdaderas.
 
 ## Ejercicios
 
 1. Pide una nota del 0 al 100 y muestra una categoría según el rango que definas.
 2. Pide un número e indica si es positivo, negativo o cero.
 3. Simula el acceso a una API: permite continuar solo si el usuario está activo y tiene un token no vacío.
+4. Clasifica una nota validando primero el rango 0–100; incluye exactamente 0, el límite de aprobado, 100 y un valor inválido.
+5. Escribe una condición de descuento: aplica el descuento si la compra supera un mínimo o si el usuario pertenece a un programa de membresía. Usa paréntesis para mostrar la regla.
+6. Reescribe una condición anidada como retornos tempranos dentro de una función y compara cuál se entiende mejor.

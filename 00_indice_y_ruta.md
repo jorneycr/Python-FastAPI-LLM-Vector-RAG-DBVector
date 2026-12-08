@@ -1,5 +1,7 @@
 # Aprende Python desde los fundamentos
 
+> Para conocer el objetivo completo del material y seguir la ruta de estudio, empieza por el [README principal](README.md).
+
 Esta guía está pensada para avanzar paso a paso. Lee los temas en orden, escribe cada ejemplo en un archivo `.py` y ejecútalo; aprenderás más modificando el código que solo leyéndolo.
 
 ## Ruta de estudio
@@ -23,6 +25,15 @@ Esta guía está pensada para avanzar paso a paso. Lee los temas en orden, escri
 17. [Evaluación de sistemas LLM](17_evaluacion_de_sistemas_llm.md)
 18. [RAG con FastAPI](18_rag_con_fastapi_siguiente_paso.md)
 
+## Cuadernos de práctica
+
+- [Índice de prácticas](PRACTICAS_indice.md)
+- [Prácticas 1: fundamentos de Python](PRACTICAS_01_fundamentos_python.md)
+- [Prácticas 2: backend y FastAPI](PRACTICAS_02_backend_fastapi.md)
+- [Prácticas 3: LLM, embeddings, RAG y evaluación](PRACTICAS_03_llm_rag.md)
+- [Prácticas 4: módulos, archivos, errores y pruebas](PRACTICAS_04_modulos_archivos_pruebas.md)
+- [Prácticas 5: SQL y persistencia de datos](PRACTICAS_05_sql_y_datos.md)
+
 ## Cómo usar la guía
 
 - Usa Python 3.10 o posterior si puedes; la mayoría de los ejemplos también funciona en versiones anteriores recientes.
@@ -30,6 +41,7 @@ Esta guía está pensada para avanzar paso a paso. Lee los temas en orden, escri
 - Antes de mirar la solución de un ejercicio, intenta resolverlo por tu cuenta.
 - Si obtienes un error, lee el tipo de error y la línea indicada. Los errores son parte normal del aprendizaje.
 - Cambia los valores de los ejemplos y predice qué ocurrirá antes de ejecutar el código.
+- Para una ruta más profunda, no te limites a leer el resumen: estudia el ejemplo, traza los valores a mano y completa los ejercicios de cada tema.
 
 ## Conceptos previos
 

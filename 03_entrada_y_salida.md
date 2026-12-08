@@ -61,6 +61,39 @@ else:
 
 No uses `eval(input(...))` para convertir entradas: puede ejecutar código arbitrario. Convierte con `int()`, `float()` u otra función específica.
 
+## Validación repetida de entradas
+
+Cuando un valor es necesario y debe cumplir una regla, conviene pedirlo hasta que sea válido. La validación decide si el valor tiene la forma o el rango esperado; no debe confundirse con una garantía de que la persona ingresó información verdadera.
+
+```python
+while True:
+    texto = input("Edad (0 a 120): ").strip()
+    try:
+        edad = int(texto)
+    except ValueError:
+        print("Escribe un número entero.")
+        continue
+
+    if 0 <= edad <= 120:
+        break
+    print("La edad debe estar entre 0 y 120.")
+
+print(f"Edad registrada: {edad}")
+```
+
+Aquí `while True` crea un ciclo intencional; `continue` vuelve a pedir si no se pudo convertir y `break` termina solo cuando la edad pasa el rango. El ciclo también podría escribirse con una bandera `while not edad_valida:`. Elige el patrón que te resulte más claro y asegúrate de tener una ruta de salida.
+
+## `print()` y formato de salida
+
+`print()` convierte cada argumento a texto. Puedes elegir separador y final; `repr()` muestra una representación útil para depuración, por ejemplo para ver espacios y saltos de línea.
+
+```python
+valor = " hola\n"
+print(valor)       # Se imprime el salto de línea contenido
+print(repr(valor)) # Muestra los caracteres escapados
+print("a", "b", sep=", ", end=".")
+```
+
 ## Entrada y salida en aplicaciones web
 
 En una aplicación de terminal usas `input()` y `print()`. En una API web, los datos llegan como solicitudes HTTP y las respuestas salen como datos (a menudo JSON). FastAPI se encargará de recibir y validar solicitudes mediante parámetros y modelos; `input()` no se usa para pedir datos a quien llama a una API.
@@ -72,9 +105,14 @@ En una aplicación de terminal usas `input()` y `print()`. En una API web, los d
 3. **No contemplar una entrada vacía o inválida.** Valida o captura `ValueError` cuando corresponda.
 4. **Mostrar demasiados decimales.** Usa formato como `:.2f` si necesitas limitar la presentación.
 5. **Usar `eval()` para convertir texto.** No lo hagas con entrada no confiable.
+6. **Validar solo el tipo y no el rango.** Una edad puede ser un entero y aun así no tener sentido en el dominio del programa.
+7. **Usar `while True` sin salida alcanzable.** Asegúrate de que una condición pueda producir `break` o cambia el estado del ciclo.
+8. **Confundir limpiar datos con validarlos.** `strip()` quita espacios externos, pero no comprueba que un dato cumpla las reglas del negocio.
 
 ## Ejercicios
 
 1. Pide un nombre y una ciudad, y muestra un saludo usando una f-string.
 2. Pide dos números decimales y muestra su suma y su producto.
 3. Pide una edad y muestra qué edad tendrá dentro de cinco años; maneja una entrada no numérica.
+4. Repite la solicitud con `while not` hasta que se ingrese una edad entera entre 0 y 120.
+5. Muestra una cadena que contiene espacios y saltos de línea con `print()` y `repr()`; compara las salidas.
